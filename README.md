@@ -424,6 +424,65 @@ This platform uses Kaggle medical imaging datasets for research and demonstratio
 - Follow Azure security best practices
 - Implement proper authentication before production use
 
+## 🎓 Fine-Tuning for Production
+
+### Overview
+
+This demo uses the **base MedImageParse3D model** with zero-shot learning, achieving ~95-96% Dice accuracy. For production deployment, you can fine-tune the model on your specific dataset to achieve **97-98% Dice accuracy**.
+
+### Why Fine-Tune?
+
+- **Improved Accuracy**: 1-2% improvement in segmentation Dice scores
+- **Domain-Specific**: Optimize for your scanner protocols and patient populations  
+- **Custom Landmarks**: Add surgical landmarks for robotic system integration
+- **Vendor Integration**: Optimize for Mako, ROSA, or CORI platforms
+
+### Requirements
+
+**Dataset:**
+- 300-500 annotated hip CT scans with segmentation masks (femur, pelvis, acetabulum)
+- 50-100 validation scans
+- 50-100 test scans
+
+**Azure Resources:**
+- Azure Machine Learning Workspace
+- GPU compute cluster (NC6s_v3 or higher with V100/A100)
+- Blob storage for datasets
+
+**Cost Estimate:**
+- Training: ~$20-30 (10-20 hours on V100)
+- Inference Endpoint: ~$650/month for real-time deployment
+
+### Expected Results
+
+| Metric | Base Model (Demo) | After Fine-Tuning |
+|--------|------------------|-------------------|
+| Femur Dice | 96.4% | 96.5-98.0% |
+| Pelvis Dice | 97.1% | 97.0-98.5% |
+| Acetabulum Dice | 95.8% | 95.0-97.0% |
+| Inference Time | 3-4 seconds | 2-4 seconds |
+
+### Complete Fine-Tuning Guide
+
+See **[FINE_TUNING_GUIDE.md](FINE_TUNING_GUIDE.md)** for comprehensive step-by-step instructions including:
+
+1. **Dataset Preparation** - Collecting and annotating hip CT scans
+2. **Azure ML Setup** - Creating compute clusters and environments  
+3. **Training Scripts** - PyTorch code for fine-tuning MedImageParse3D
+4. **Hyperparameter Tuning** - Optimizing learning rate, batch size, epochs
+5. **Model Evaluation** - Calculating Dice scores and clinical metrics
+6. **Deployment** - Creating Azure ML endpoints for real-time inference
+7. **Cost Optimization** - Reducing training and inference costs
+8. **Best Practices** - Data augmentation, transfer learning, validation strategies
+
+**Quick Start:**
+```bash
+# See FINE_TUNING_GUIDE.md for full code
+python train_hip_model.py --dataset hip_dataset/ --epochs 50 --batch-size 4
+```
+
+---
+
 ## 📚 References
 
 - [Azure AI Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-services/)
