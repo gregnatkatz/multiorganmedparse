@@ -1,453 +1,437 @@
-# Multi-Organ MedParse
+# Multi-Organ Medical Imaging AI Platform
 
-AI-powered medical image segmentation and surgical planning platform built on Microsoft's MedImageParse3D foundation model.
+A comprehensive medical imaging AI demonstration platform for surgical planning and disease analysis, powered by Azure AI services and advanced medical imaging models. Features AI-powered segmentation for liver disease analysis and hip replacement surgical planning.
 
-**Author:** Greg Katz  
-**GitHub:** [@gregnatkatz](https://github.com/gregnatkatz)
+![Medical Imaging AI](frontend/public/logo.png)
 
----
+## 🎯 Overview
 
-## Overview
+This platform demonstrates state-of-the-art AI capabilities for medical image analysis using Microsoft Azure AI services integrated with **MedImageParse3D** for 3D organ segmentation and **GPT-4.1** for comprehensive clinical analysis. The platform showcases a multi-organ approach with current implementations for liver disease detection and hip replacement surgical planning.
 
-Multi-Organ MedParse demonstrates AI-powered CT segmentation for surgical planning across multiple anatomies:
+### Key Capabilities
 
-- **Liver Disease Analysis** - Tumor segmentation, disease classification, surgical planning recommendations
-- **Hip Replacement Planning** - Bone segmentation, implant sizing, alignment metrics, surgical approach recommendations
+✅ **Multi-Organ Support**: Liver disease analysis + Hip replacement planning (extensible to knee, spine, etc.)  
+✅ **Real Medical Data**: 123 liver CT scans + 58 hip CT scans from public medical imaging repositories  
+✅ **AI-Powered Segmentation**: MedImageParse3D foundation model for accurate bone/organ segmentation  
+✅ **Clinical Analysis**: GPT-4.1 generates comprehensive surgical planning and diagnostic reports  
+✅ **Professional UI**: Card-based interface with color-coded sections for quick scanning  
+✅ **Robotic Surgery Compatible**: Output format ready for Mako, ROSA, and CORI surgical systems
 
-Built on Microsoft's **MedImageParse3D** foundation model with **GPT-4.1** integration for comprehensive clinical analysis.
+## ⚠️ IMPORTANT: Test Data Disclaimer
 
----
+**THIS APPLICATION USES FICTITIOUS TEST DATA ONLY FROM PUBLICLY AVAILABLE KAGGLE DATASETS.**
 
-## Live Demo Features
+- **Dataset Source**: [Kaggle 3D Liver Tumor Segmentation Dataset](https://www.kaggle.com/datasets/gauravduttakiit/3d-liver-and-liver-tumor-segmentation)
+- **Patient Data**: 123 unique de-identified NIfTI volumes (liver_0.nii through liver_122.nii)
+- **Patient IDs**: P000 through P122 (fictitious identifiers for demonstration purposes)
+- **NO REAL PATIENT DATA**: All imaging data, demographics, and clinical information are synthetic or from public research datasets
+- **Research Use Only**: This platform is for research, education, and demonstration purposes only
+- **Not for Clinical Use**: NOT intended for clinical diagnosis, treatment decisions, or patient care without proper regulatory approval and validation
 
-### Hip Replacement Planning ⭐
+All data has been de-identified and contains no HIPAA-protected health information. Any patient demographics or clinical information displayed in the application are randomly generated for demonstration purposes only.
 
-![Hip Demo Overview](docs/screenshots/hip-demo-full.png)
-*AI-powered hip CT segmentation with 6-panel visualization showing real patient pelvic anatomy with beautiful pink/red bone segmentation overlays*
-
-![GPT-4.1 Clinical Analysis](docs/screenshots/hip-demo-gpt-analysis.png)
-*Comprehensive GPT-4.1 clinical analysis with patient demographics, surgical planning recommendations, and platform compatibility*
-
-**Real Patient CT Scans:**
-- 3 real patient pelvic CT scans from **TCIA (The Cancer Imaging Archive)**
-- **PELVIC-REFERENCE-DATA** collection - authentic de-identified medical imaging
-- Full anatomical views: Axial, Coronal, Sagittal, 3D Anterior, 3D Lateral, 3D Superior
-- **Stunning red/pink bone segmentation overlays** on gray soft tissue
-
-**AI-Powered Segmentation:**
-- Femur: 96.4% accuracy
-- Pelvis: 97.1% accuracy  
-- Acetabulum: 95.8% accuracy
-- **Processing Time**: 3.8 minutes vs 128 minutes manual
-- **Bones Segmented**: 4 anatomical structures
-- **Component Sizing**: 92% accuracy
-
-**Clinical Analysis (GPT-4.1):**
-- Preoperative assessment with bone quality evaluation
-- Segmentation results with anatomical measurements
-- Implant selection recommendations (cup/stem/head sizing)
-- Surgical planning (approach, target positioning, ROM predictions)
-- Clinical considerations (patient positioning, post-op protocol, follow-up)
-
-**Patient Demographics:**
-- Patient ID, Age, Gender, BMI
-- Medical history and comorbidities
-
-**Surgical Planning Metrics:**
-- Implant sizing (acetabular cup, femoral stem, femoral head)
-- Alignment metrics (inclination, anteversion, leg length, offset)
-- Platform compatibility (ABC MedTech Robotic System, DICOM export)
+## ✨ Features
 
 ### Liver Disease Analysis
 
-**AI-Powered Analysis:**
-- Tumor detection and segmentation
-- Disease classification (HCC, cirrhosis, steatosis, etc.)
-- GPT-5 clinical recommendations
-- Treatment planning guidance
+- **Dashboard Analytics**: Comprehensive analytics dashboard with charts showing:
+  - Total image analysis count and accuracy metrics
+  - Modality distribution (MRI, CT, Ultrasound, Pathology)
+  - Disease classification breakdown with pie chart
+  - Accuracy trends over time with line graph
+  
+- **Patient Selection**: Select from 123 unique patients (P000-P122) from Kaggle NIfTI dataset
 
----
+- **Red Tumor Overlay Visualization**: Color-coded segmentation highlighting:
+  - **Bright red (RGB: 255, 0, 0)** for tumor regions
+  - Subtle red tint for liver parenchyma
+  - Grayscale base for original liver anatomy
 
-## Technology Stack
+- **Batch Processing**: Analyze up to 20 patients serially with comprehensive results dashboard
 
-### Frontend
-- **React** with TypeScript
-- **Vite** - Fast build tool
-- **TailwindCSS** - Styling
-- **shadcn/ui** - Component library
-- **Lucide React** - Icons
-- **ReactMarkdown** - Rendering clinical analysis
+- **Interactive 2D Image Viewer**: Zoom, rotate, pan, and reset controls
 
-### Backend
-- **FastAPI** - Python web framework
-- **Poetry** - Dependency management
-- **Azure OpenAI** - GPT-4.1 integration
-- **MedImageParse3D** - Foundation model for medical image segmentation
-- **DICOM/NIfTI** - Medical imaging formats
+### Hip Replacement Planning 🆕
 
-### AI Models
-- **MedImageParse3D** - Microsoft's foundation model for 3D medical image segmentation
-- **GPT-4.1** - Azure OpenAI for comprehensive clinical analysis
-- **GPT-5** - Advanced AI for liver disease analysis
+- **Real Patient CT Scans**: 58 de-identified hip CT scans from TCIA PELVIC-REFERENCE-DATA collection
 
----
+- **6-Panel CT Visualization**: Axial, Coronal, Sagittal, and 3D views with pink/red bone segmentation overlays
 
-## Quick Start
+- **Patient Selection**: Browse 58 real patient cases with demographics
+
+- **Comprehensive Surgical Planning Cards**:
+  - **Segmented Bone Structures** (green accuracy badges): Femur, Pelvis, Acetabulum
+  - **Implant Sizing** (blue boxes): Acetabular Cup, Femoral Stem, Femoral Head recommendations
+  - **Alignment Metrics** (purple boxes): Inclination, Anteversion, Leg Length, Offset measurements
+
+- **5 Beautiful Clinical Analysis Cards**:
+  1. **Preoperative Assessment**: Imaging quality, bone quality assessment (cortical thickness, Singh Index, T-Score), anatomic considerations
+  2. **Surgical Planning & Approach**: Surgical approach details, acetabular/femoral positioning, expected range of motion
+  3. **Recovery Protocol**: Timeline with color-coded badges (Day 0-1, Weeks 1-6, Follow-up)
+  4. **Risk Assessment & Mitigation**: 6 risk categories with percentages and mitigation strategies
+  5. **Expected Clinical Outcomes**: 6 outcome metrics with large bold numbers (pain relief, satisfaction, accuracy, etc.)
+
+- **Professional Medical UI**: 
+  - Color-coded sections for visual hierarchy
+  - Badges and highlights for quick scanning
+  - Grid layouts for organized data presentation
+  - Professional medical imaging aesthetic
+
+### General Features
+
+- **Multi-Modal Image Analysis**: Support for MRI, CT, Ultrasound, and Pathology imaging
+- **MedImageParse3D Integration**: Azure ML endpoint for 3D organ/bone segmentation
+- **GPT-4.1 Clinical Analysis**: AI-powered clinical insights and surgical planning recommendations
+- **Dark/Light Mode Toggle**: Responsive UI with theme support throughout
+- **Research Disclaimers**: Clear warnings that this is for research/demo purposes only
+
+### Tech Stack
+
+**Backend:**
+- FastAPI (Python 3.12)
+- Poetry for dependency management
+- Mock Azure AI services (ready to switch to real endpoints)
+
+**Frontend:**
+- React + TypeScript + Vite
+- Tailwind CSS for styling
+- React Three Fiber for landing page 3D liver model
+- Recharts for analytics dashboard
+- Lucide React for icons
+
+**Data:**
+- Kaggle datasets: 3D Liver Tumor Segmentation (2.2GB) + CHAOS T1&T2 (588MB)
+- Total: 2.8GB of liver disease imaging data
+- Location: `/home/ubuntu/medical-ai-demo/data/kaggle/`
+- **Format**: NIfTI (.nii, .nii.gz) 3D volumes - fully compatible with MedImageParse3D for complete 3D volume analysis including tumor segmentation, size measurement, and staging
+
+## 🚀 Environment Setup
 
 ### Prerequisites
-- Node.js 18+ and npm
-- Python 3.12+
-- Poetry (Python dependency manager)
 
-### 1. Clone Repository
-\`\`\`bash
-git clone https://github.com/gregnatkatz/multiorganmedparse.git
-cd multiorganmedparse
-\`\`\`
+- Python 3.12+ (managed via pyenv)
+- Node.js 18+ (managed via nvm)
+- Poetry for Python dependency management
+- npm for Node.js dependencies
 
-### 2. Backend Setup
-\`\`\`bash
-cd backend
+### Backend Setup
 
-# Install dependencies with Poetry
-poetry install
+1. Navigate to backend directory:
+   ```bash
+   cd backend
+   ```
 
-# Configure environment variables
-cp .env.example .env
-# Edit .env with your Azure OpenAI credentials
+2. Install dependencies:
+   ```bash
+   poetry install
+   ```
 
-# Run backend
-poetry run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-\`\`\`
+3. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and fill in your Azure credentials:
+   - `AZURE_OPENAI_ENDPOINT`: Your Azure OpenAI resource endpoint
+   - `AZURE_OPENAI_API_KEY`: Your Azure OpenAI API key
+   - `AZURE_OPENAI_DEPLOYMENT_GPT41`: Your GPT-4.1 deployment name
+   - `MEDIMAGEPARSE3D_ENDPOINT`: Your MedImageParse3D Azure ML endpoint
+   - `MEDIMAGEPARSE3D_API_KEY`: Your MedImageParse3D API key
+   
+   **IMPORTANT**: Never commit `.env` files to the repository!
 
-Backend will be available at \`http://localhost:8000\`
+4. Start the backend server:
+   ```bash
+   poetry run fastapi dev app/main.py
+   ```
 
-### 3. Frontend Setup
-\`\`\`bash
-cd frontend
+### Frontend Setup
 
-# Install dependencies
-npm install
+1. Navigate to frontend directory:
+   ```bash
+   cd frontend
+   ```
 
-# Run development server
-npm run dev
-\`\`\`
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Frontend will be available at \`http://localhost:5173\`
+3. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env`:
+   ```
+   VITE_API_URL=http://localhost:8000
+   ```
 
-### 4. Access the Application
+4. Start the frontend development server:
+   ```bash
+   npm run dev
+   ```
 
-Open your browser to \`http://localhost:5173\`
+5. Access the application:
+   - Frontend: http://localhost:5173/
+   - Backend API: http://localhost:8000/
+   - API Docs: http://localhost:8000/docs
 
-- **Dashboard** - Overview and analytics
-- **Liver Disease Analysis** - Upload and analyze liver imaging
-- **Hip Replacement Planning** - Select patient and run AI-powered surgical planning
 
----
+## 🤖 AI Models Architecture
 
-## Demo Workflow
+This platform integrates 2 specialized Azure AI models for streamlined liver disease analysis:
 
-### Hip Replacement Planning Demo
+### 1. MedImageParse3D
+**Purpose:** Volumetric 3D segmentation  
+**What it adds:** Complete 3D volume analysis for CT/MRI scans. Critical for accurate tumor size measurement, volumetric assessment, staging, and surgical planning. Processes entire NIfTI volumes for comprehensive liver analysis.  
+**Use case:** 3D liver segmentation, tumor reconstruction, volume calculation, preoperative planning, disease staging
 
-1. **Navigate to Hip Replacement Planning tab**
-2. **Select a patient** from dropdown (Hip Patient 001, 002, or 003)
-3. **Click "Start Analysis"** - triggers AI segmentation and GPT-4.1 clinical analysis
-4. **View Results:**
-   - 6-panel CT visualization with beautiful red/pink bone segmentation overlays
-   - Patient demographics (age, gender, BMI, medical history)
-   - Segmented structures with accuracy scores
-   - Implant sizing recommendations
-   - Alignment metrics (inclination, anteversion, leg length)
-   - **Comprehensive GPT-4.1 Clinical Analysis** with:
-     - Preoperative assessment
-     - Segmentation results  
-     - Implant selection recommendations
-     - Surgical planning details
-     - Clinical considerations
-     - Platform compatibility
-5. **Reset Analysis** to try another patient
+### 2. GPT-4.1
+**Purpose:** Clinical reasoning and analysis  
+**What it adds:** Advanced language model that synthesizes 3D segmentation findings into comprehensive clinical reports. Provides differential diagnoses, confidence assessments, and recommended follow-up actions using state-of-the-art reasoning capabilities.  
+**Use case:** Clinical report generation, diagnostic reasoning, patient communication, decision support
 
----
+### Integration Flow
 
-## Demo Data & Mock Services
+```
+Input Image (NIfTI 3D Volume)
+    ↓
+MedImageParse3D → [3D Liver Segmentation]
+    ↓
+GPT-4.1 → [Clinical Analysis & Report]
+    ↓
+Structured Output with Visualizations
+```
 
-The demo uses mock AI services that simulate real MedImageParse3D segmentation and GPT-4.1 clinical analysis. All data is pre-computed to showcase the platform's capabilities.
+## 🧬 MedImageParse3D Integration
 
-### Mock MedImageParse3D Segmentation Data
+### Overview
+MedImageParse3D is Microsoft's state-of-the-art model for 3D volumetric segmentation of medical images, specifically optimized for CT and MRI scans.
 
-**Example Segmentation Results (Patient H001):**
+### Implementation Details
 
-\`\`\`json
-{
-  "patient_id": "H001",
-  "segmentation": {
-    "femur": {
-      "accuracy": 96.4,
-      "volume_cm3": 245.3,
-      "hounsfield_mean": 850,
-      "bone_quality": "Good cortical thickness, adequate trabecular density"
-    },
-    "pelvis": {
-      "accuracy": 97.1,
-      "volume_cm3": 892.1,
-      "hounsfield_mean": 780,
-      "bone_quality": "Excellent bone stock for acetabular component"
-    },
-    "acetabulum": {
-      "accuracy": 95.8,
-      "diameter_mm": 54,
-      "depth_mm": 28,
-      "inclination_deg": 42.3,
-      "anteversion_deg": 18.1
-    }
-  },
-  "processing_time_minutes": 3.8,
-  "ct_views": [
-    "Axial", "Coronal", "Sagittal",
-    "3D Anterior", "3D Lateral", "3D Superior"
-  ]
-}
-\`\`\`
+**Input Format**: NIfTI (.nii) volumes
+- The application uses the Kaggle 3D Liver Tumor Segmentation dataset
+- 123 unique liver scans (liver_0.nii through liver_122.nii)
+- Each scan is a 3D volume with dimensions typically 512×512×N slices
 
-### Mock GPT-4.1 Clinical Analysis
+**Data Preprocessing**:
+1. Load NIfTI file using `nibabel`
+2. Compress with gzip (required by Azure ML endpoint)
+3. Encode to base64 for API transmission
+4. Send to MedImageParse3D endpoint with organ="liver"
 
-**Example Clinical Report (Patient H001: 71-year-old female with post-traumatic arthritis):**
+**Segmentation Output**:
+- Returns gzipped NIfTI mask as base64-encoded JSON
+- Mask values: 0 (background), 1 (liver parenchyma), 2 (tumor)
+- Decoded and converted to red overlay PNG for visualization
 
-\`\`\`markdown
-## Preoperative Assessment
+**Red Overlay Generation**:
+- Decodes gzipped NIfTI segmentation mask
+- Applies bright red (RGB: 255, 0, 0) to tumor regions (mask value 2)
+- Applies subtle red tint to liver parenchyma (mask value 1)
+- Returns base64-encoded PNG for frontend display
 
-Patient presents with advanced hip osteoarthritis. CT imaging demonstrates:
-- Good bone quality with adequate cortical thickness
-- No significant acetabular defects
-- Preserved femoral head sphericity despite degenerative changes
-- BMI of 31 suggests careful attention to soft tissue management
+## 📊 Batch Processing
 
-## Segmentation Results
+### Current Implementation (Serial Processing)
+The application supports analyzing up to 20 patients serially:
+- Select multiple patients from dropdown (P000-P122)
+- Each patient is analyzed sequentially
+- Results displayed in a grid layout with original and segmented images
+- Processing time: ~2-3 seconds per patient
 
-MedImageParse3D analysis shows excellent bone segmentation:
-- **Femur**: 96.4% accuracy (245.3 cm³ volume, HU 850)
-- **Acetabulum**: 95.8% accuracy (54mm diameter, 28mm depth)
-- **Pelvis**: 97.1% accuracy (892.1 cm³ volume, HU 780)
+### API Endpoint
+```python
+POST /api/analyze/batch
+Content-Type: multipart/form-data
 
-Bone quality assessment: Good cortical thickness with adequate trabecular density.
+patient_ids: "P000,P045,P100"  # Comma-separated patient IDs
+modality: "liver-mri"
+```
 
-## Implant Selection Recommendations
+### Optional Enhancement: Parallel Processing for Production
 
-Based on anatomical measurements:
-- **Acetabular Cup**: Size 54mm (matches native acetabulum diameter)
-- **Femoral Stem**: Size 12 (appropriate for femoral canal geometry)
-- **Femoral Head**: 32mm +5 offset (optimizes soft tissue tension and ROM)
+For production deployments requiring high throughput, batch processing can be parallelized:
 
-## Surgical Planning
+**Implementation Strategy:**
+1. **Azure Batch or Azure Functions**: Deploy MedImageParse3D calls as parallel functions
+2. **Queue-based Processing**: Use Azure Service Bus or Storage Queue for job management
+3. **Async/Await Pattern**: Utilize Python's `asyncio.gather()` for concurrent processing
+4. **Rate Limiting**: Implement throttling to respect Azure ML endpoint quotas
 
-**Approach**: Posterior approach recommended
-- Preserves abductor mechanism
-- Excellent visualization for acetabular component positioning
-- Lower dislocation risk with proper soft tissue repair
+**Code Example** (not currently implemented):
+```python
+async def analyze_batch_parallel(patient_ids: List[str], modality: str):
+    tasks = [
+        analyze_image_by_patient(patient_id, modality)
+        for patient_id in patient_ids
+    ]
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+    return results
+```
 
-**Target Acetabular Positioning**:
-- Inclination: 40-45° (current measurement 42.3°)
-- Anteversion: 15-20° (current measurement 18.1°)
-- Position provides optimal stability and range of motion
+**Considerations**:
+- Monitor Azure ML endpoint rate limits and quotas
+- Implement exponential backoff for transient failures
+- Consider cost implications of parallel processing
+- Test with production load to determine optimal concurrency level
 
-**Expected Range of Motion**:
-- Flexion: 110-120°
-- Extension: 20-30°
-- Abduction: 40-45°
-- Internal rotation: 30-40°
 
-## Clinical Considerations
+## 📁 Project Structure
 
-- **Patient Positioning**: Lateral decubitus with careful attention to pelvic alignment
-- **Soft Tissue Management**: BMI 31 requires meticulous tissue handling
-- **Post-op Protocol**: Weight-bearing as tolerated with posterior hip precautions
-- **Follow-up**: 6-week, 3-month, 1-year radiographic assessment
+```
+livermedparse/
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI application with all routes
+│   │   ├── services.py          # AI service implementations (MedImageParse3D, GPT-4.1)
+│   │   └── config.py            # Configuration management
+│   ├── data/
+│   │   ├── kaggle/              # Kaggle liver dataset (123 patients)
+│   │   └── tcia_pelvic/         # TCIA hip CT scans (58 patients)
+│   ├── scripts/                 # Data processing scripts
+│   ├── pyproject.toml           # Python dependencies
+│   └── .env                     # Environment variables (not in git)
+├── frontend/
+│   ├── src/
+│   │   ├── App.tsx              # Main application with tab navigation
+│   │   ├── LandingPage.tsx      # Landing page component
+│   │   ├── Liver3DViewer.tsx    # Liver analysis component
+│   │   ├── HipDemo.tsx          # Hip replacement planning component 🆕
+│   │   ├── AnalyticsDashboard.tsx # Analytics dashboard
+│   │   └── SpinningLiver.tsx    # 3D spinning liver model
+│   ├── public/
+│   │   └── logo.png             # Application logo
+│   ├── package.json             # Node.js dependencies
+│   └── .env                     # Environment variables (not in git)
+├── docs/
+│   └── screenshots/             # Application screenshots for documentation
+├── README.md                    # This file
+└── HIP_IMPLEMENTATION_GUIDE.md  # Detailed implementation guide for hip feature
+```
 
-## Platform Compatibility
+## 🔍 API Endpoints
 
-- **DICOM Export**: Ready for ABC MedTech robotic system integration
-- **STL Generation**: Available for 3D printed patient-specific guides
-- **JSON API**: Seamless integration with major surgical planning platforms
-\`\`\`
+### Health & Configuration
 
-### Switching to Live Endpoints
-
-To use real Azure AI services instead of mock data:
-
-1. **Update `.env` file**:
-\`\`\`env
-USE_MOCK_DATA=false
-MEDIMAGEPARSE3D_ENDPOINT=https://your-endpoint.inference.ml.azure.com/score
-MEDIMAGEPARSE3D_API_KEY=your-api-key
-AZURE_OPENAI_ENDPOINT=https://your-openai.cognitiveservices.azure.com
-AZURE_OPENAI_API_KEY=your-openai-key
-AZURE_OPENAI_DEPLOYMENT_GPT41=gpt-4.1
-\`\`\`
-
-2. **Restart backend**:
-\`\`\`bash
-cd backend
-poetry run uvicorn app.main:app --reload
-\`\`\`
-
-The application will automatically switch from `MockAzureAIService` to `RealAzureAIService` and use live AI endpoints.
-
----
-
-## API Endpoints
-
-### Hip Replacement Planning
-
-\`\`\`bash
-# Get available patients
-GET /api/hip/patients
-
-# Analyze patient hip CT
-POST /api/hip/analyze
-Form data: patient_id=H001
-
-# Get CT image overlays
-GET /api/hip/ct-images
-
-# Get pre-loaded demo data
-GET /api/hip/demo-data
-\`\`\`
+- `GET /healthz` - Health check endpoint
+- `GET /api/config` - Get application configuration
 
 ### Liver Analysis
 
-\`\`\`bash
-# Analyze liver image
-POST /api/analyze
-Form data: image (file), modality (liver-mri|liver-ct|ultrasound|pathology)
+- `GET /api/patients` - List available liver patients (P000-P122)
+- `POST /api/analyze` - Analyze liver image by patient ID or uploaded file
+  - **Input**: `multipart/form-data` with optional image file, modality, patient_id
+  - **Output**: Segmentation, GPT-4.1 analysis, metrics, demographics
+- `POST /api/analyze/batch` - Batch analyze multiple liver patients
+  - **Input**: `multipart/form-data` with comma-separated patient_ids and modality
+  - **Output**: Array of analysis results
+- `POST /api/upload-demo` - Load demo liver image from Kaggle dataset
+  - **Input**: `application/json` with modality and optional patient_id
+  - **Output**: Demo image data from NIfTI file
+- `GET /api/analytics` - Get analytics data for liver dashboard
+  - **Output**: Total images, accuracy, distributions, demographics
 
-# Get patient list
-GET /api/patients
+### Hip Replacement Planning 🆕
 
-# Batch analysis
-POST /api/analyze/batch
-Form data: patient_ids (comma-separated), modality
-\`\`\`
+- `GET /api/hip/patients` - List available hip patients from TCIA dataset (58 patients)
+  - **Output**: Array of patient objects with ID, age, gender, BMI, medical history
+- `POST /api/process-hip` - Process hip CT scan and generate surgical planning
+  - **Input**: `application/json` with patient_id
+  - **Output**: Segmentation masks, implant sizing, alignment metrics, clinical analysis cards
 
----
+### API Documentation
 
-## Project Structure
+Interactive API documentation available at: http://localhost:8000/docs (Swagger UI)
 
-\`\`\`
-multiorganmedparse/
-├── backend/
-│   ├── app/
-│   │   ├── main.py              # FastAPI application
-│   │   ├── services.py          # AI service classes (Mock & Real)
-│   │   └── config.py            # Configuration
-│   ├── data/
-│   │   └── hip_ct_scans/        # Processed hip CT images
-│   ├── scripts/
-│   │   ├── download_tcia_pelvic.py       # Download TCIA data
-│   │   └── process_real_hip_ct.py        # Process DICOM to PNG
-│   ├── pyproject.toml           # Poetry dependencies
-│   └── .env                     # Environment configuration
-├── frontend/
-│   ├── src/
-│   │   ├── App.tsx              # Main application with tabs
-│   │   ├── HipDemo.tsx          # Hip replacement planning UI
-│   │   ├── LiverDemo.tsx        # Liver analysis UI
-│   │   └── Dashboard.tsx        # Analytics dashboard
-│   ├── package.json             # npm dependencies
-│   └── vite.config.ts           # Vite configuration
-├── HIP_DATASET_SOURCES.md       # Dataset information
-├── HIP_IMPLEMENTATION_GUIDE.md  # Implementation guide
-└── README.md                    # This file
-\`\`\`
+## 🧪 Implementation Notes
 
----
+### ✅ Interactive 2D Image Viewer
 
-## Platform Compatibility
+**Approach:** Replaced complex WebGL-based 3D viewer with a simple, reliable 2D image viewer using standard HTML and CSS.
 
-**Robotic Surgery Systems:**
-- ABC MedTech Robotic System ✓
-- Major Surgical Planning Platforms ✓
-- DICOM-Compatible Systems ✓
+**Implementation:**
+- Uses HTML `<img>` element with CSS transforms for zoom, rotate, and pan
+- Interactive controls: Zoom In/Out, Rotate 90°, Reset View
+- Drag-to-pan and scroll-to-zoom support
+- Lucide React icons for control buttons
+- Maintains dark/light mode support
 
-**Export Formats:**
-- DICOM for OR integration
-- STL for 3D printing
-- JSON for platform interoperability
+**Benefits:**
+- No WebGL context issues or browser compatibility problems
+- Faster loading and better performance
+- Simpler codebase, easier to maintain
+- Works reliably with base64 image data
 
----
+**Controls:**
+```typescript
+// Zoom: CSS scale() transform
+// Rotate: CSS rotate() transform (90° increments)
+// Pan: CSS translate() transform with drag handlers
+// Reset: Returns all transforms to initial state
+```
 
-## Dataset Information
+## 📸 Screenshots
 
-### Hip CT Scans
+### Hip Replacement Planning
 
-**Source:** TCIA (The Cancer Imaging Archive)  
-**Collection:** PELVIC-REFERENCE-DATA  
-**Patients:** 3 real de-identified patient CT scans  
-**Format:** DICOM → processed to PNG with bone segmentation overlays  
-**Quality:** Clinical-grade imaging suitable for ML training  
+#### 1. Overview with Real CT Scans
+![Hip Demo Overview](docs/screenshots/01-hip-demo-overview-with-ct-scans.png)
+*Real hip CT scans with pink/red bone segmentation overlays, performance metrics, and patient selection*
 
-See \`HIP_DATASET_SOURCES.md\` for detailed dataset information and download instructions.
+#### 2. Implant Sizing & Alignment Metrics
+![Implant Sizing & Alignment](docs/screenshots/02-hip-implant-sizing-alignment.png)
+*AI-generated implant sizing recommendations and alignment measurements for surgical planning*
 
----
+#### 3. Preoperative Assessment Card
+![Preoperative Assessment](docs/screenshots/03-hip-preoperative-assessment.png)
+*Comprehensive preoperative assessment with color-coded sections for imaging quality, bone quality, and anatomic considerations*
 
-## Fine-Tuning MedImageParse3D
+#### 4. Recovery Protocol & Risk Assessment
+![Recovery & Risk Assessment](docs/screenshots/04-hip-recovery-risk-assessment.png)
+*Timeline-based recovery protocol and detailed risk assessment with mitigation strategies*
 
-This demo uses the **base MedImageParse3D foundation model** with zero-shot learning (no fine-tuning required for demo). For production deployment with improved accuracy, you can fine-tune the model on your own annotated hip CT dataset.
+#### 5. Clinical Outcomes
+![Clinical Outcomes](docs/screenshots/05-hip-clinical-outcomes.png)
+*Expected clinical outcomes with large metric numbers showing pain relief, satisfaction, and positioning accuracy*
 
-### Why Fine-Tune?
+### Liver Disease Analysis
 
-- **Improved Accuracy**: Base model achieves ~95-96% Dice, fine-tuned models can reach ~97-98%
-- **Domain-Specific**: Optimize for your specific scanner protocols, patient populations, and surgical workflows
-- **Custom Anatomical Landmarks**: Add detection of surgical landmarks for robotic system integration
-- **Vendor Integration**: Optimize for specific robotic platforms (Mako, ROSA, CORI)
+#### Dashboard
+![Dashboard with Analytics](screenshots/dashboard.png)
+*Analytics-first dashboard showing total analyses, accuracy metrics, modality distribution, and disease classification*
 
-### Fine-Tuning Requirements
+#### Analysis with Red Tumor Overlay
+![Analysis with Red Overlay](screenshots/analysis-red-overlay.png)
+*Liver scan showing bright red tumor segmentation overlay with GPT-4.1 clinical analysis*
 
-- **Dataset**: 300-500 annotated hip CT scans with segmentation masks
-- **Compute**: Azure ML with GPU cluster (NC6s_v3 or higher with V100/A100)
-- **Time**: ~10-20 hours training for 50 epochs
-- **Cost**: ~$20-30 for training, ~$650/month for real-time inference endpoint
+#### Batch Processing
+![Batch Processing](screenshots/batch-processing.png)
+*Batch processing UI for analyzing multiple patients with comprehensive results dashboard*
 
-### Complete Fine-Tuning Guide
+## ⚠️ Important Notes
 
-See **[FINE_TUNING_GUIDE.md](FINE_TUNING_GUIDE.md)** for comprehensive step-by-step instructions including:
+### Research Use Only
 
-1. **Dataset Preparation** - Collecting and annotating hip CT scans
-2. **Azure ML Setup** - Creating compute clusters and environments  
-3. **Training Scripts** - PyTorch code for fine-tuning MedImageParse3D
-4. **Hyperparameter Tuning** - Optimizing model performance
-5. **Model Evaluation** - Calculating Dice scores and metrics
-6. **Deployment** - Creating Azure ML endpoints for inference
-7. **Cost Optimization** - Reducing training and inference costs
+This platform uses Kaggle medical imaging datasets for research and demonstration purposes only. All data is de-identified and contains no HIPAA-protected health information. **This system is NOT intended for clinical diagnosis or treatment decisions.**
 
-**Expected Results After Fine-Tuning:**
-- Femur Dice: 96.5-98.0%
-- Pelvis Dice: 97.0-98.5%
-- Acetabulum Dice: 95.0-97.0%
-- Inference Time: 2-4 seconds per patient on V100 GPU
+### Security
 
----
+- Never commit API keys or secrets to the repository
+- Use environment variables for all sensitive configuration
+- Follow Azure security best practices
+- Implement proper authentication before production use
 
-## License
+## 📚 References
 
-MIT License
+- [Azure AI Foundry Documentation](https://learn.microsoft.com/en-us/azure/ai-services/)
+- [MedImageParse3D Model Card](https://aka.ms/healthcare-ai-examples)
+- [Kaggle 3D Liver Tumor Dataset](https://www.kaggle.com/datasets/gauravduttakiit/3d-liver-and-liver-tumor-segmentation)
+- [NIfTI File Format Specification](https://nifti.nimh.nih.gov/)
+- [Azure Machine Learning Endpoints](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-online-endpoints)
+
+
 
 ---
-
-## Acknowledgments
-
-- **Microsoft MedImageParse3D** - Foundation model for medical image segmentation
-- **TCIA (The Cancer Imaging Archive)** - Real patient CT scan datasets
-- **Azure OpenAI** - GPT-4.1 integration for clinical analysis
-- **Kaggle** - Liver tumor segmentation dataset
-
----
-
-## Contact
-
-**Greg Katz**  
-GitHub: [@gregnatkatz](https://github.com/gregnatkatz)  
-Email: gregory.katz@microsoft.com
-
----
-
-**Built with ❤️ for advancing AI-powered surgical planning**
