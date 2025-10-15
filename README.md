@@ -23,7 +23,10 @@ Built on Microsoft's **MedImageParse3D** foundation model with **GPT-4.1** integ
 ### Hip Replacement Planning ⭐
 
 ![Hip Demo Overview](docs/screenshots/hip-demo-full.png)
-*AI-powered hip CT segmentation showing real patient pelvic anatomy with beautiful pink/red bone overlay on gray soft tissue (Axial, Coronal, and Sagittal views)*
+*AI-powered hip CT segmentation with 6-panel visualization showing real patient pelvic anatomy with beautiful pink/red bone segmentation overlays*
+
+![GPT-4.1 Clinical Analysis](docs/screenshots/hip-demo-gpt-analysis.png)
+*Comprehensive GPT-4.1 clinical analysis with patient demographics, surgical planning recommendations, and platform compatibility*
 
 **Real Patient CT Scans:**
 - 3 real patient pelvic CT scans from **TCIA (The Cancer Imaging Archive)**
@@ -163,6 +166,131 @@ Open your browser to \`http://localhost:5173\`
      - Clinical considerations
      - Platform compatibility
 5. **Reset Analysis** to try another patient
+
+---
+
+## Demo Data & Mock Services
+
+The demo uses mock AI services that simulate real MedImageParse3D segmentation and GPT-4.1 clinical analysis. All data is pre-computed to showcase the platform's capabilities.
+
+### Mock MedImageParse3D Segmentation Data
+
+**Example Segmentation Results (Patient H001):**
+
+\`\`\`json
+{
+  "patient_id": "H001",
+  "segmentation": {
+    "femur": {
+      "accuracy": 96.4,
+      "volume_cm3": 245.3,
+      "hounsfield_mean": 850,
+      "bone_quality": "Good cortical thickness, adequate trabecular density"
+    },
+    "pelvis": {
+      "accuracy": 97.1,
+      "volume_cm3": 892.1,
+      "hounsfield_mean": 780,
+      "bone_quality": "Excellent bone stock for acetabular component"
+    },
+    "acetabulum": {
+      "accuracy": 95.8,
+      "diameter_mm": 54,
+      "depth_mm": 28,
+      "inclination_deg": 42.3,
+      "anteversion_deg": 18.1
+    }
+  },
+  "processing_time_minutes": 3.8,
+  "ct_views": [
+    "Axial", "Coronal", "Sagittal",
+    "3D Anterior", "3D Lateral", "3D Superior"
+  ]
+}
+\`\`\`
+
+### Mock GPT-4.1 Clinical Analysis
+
+**Example Clinical Report (Patient H001: 71-year-old female with post-traumatic arthritis):**
+
+\`\`\`markdown
+## Preoperative Assessment
+
+Patient presents with advanced hip osteoarthritis. CT imaging demonstrates:
+- Good bone quality with adequate cortical thickness
+- No significant acetabular defects
+- Preserved femoral head sphericity despite degenerative changes
+- BMI of 31 suggests careful attention to soft tissue management
+
+## Segmentation Results
+
+MedImageParse3D analysis shows excellent bone segmentation:
+- **Femur**: 96.4% accuracy (245.3 cm³ volume, HU 850)
+- **Acetabulum**: 95.8% accuracy (54mm diameter, 28mm depth)
+- **Pelvis**: 97.1% accuracy (892.1 cm³ volume, HU 780)
+
+Bone quality assessment: Good cortical thickness with adequate trabecular density.
+
+## Implant Selection Recommendations
+
+Based on anatomical measurements:
+- **Acetabular Cup**: Size 54mm (matches native acetabulum diameter)
+- **Femoral Stem**: Size 12 (appropriate for femoral canal geometry)
+- **Femoral Head**: 32mm +5 offset (optimizes soft tissue tension and ROM)
+
+## Surgical Planning
+
+**Approach**: Posterior approach recommended
+- Preserves abductor mechanism
+- Excellent visualization for acetabular component positioning
+- Lower dislocation risk with proper soft tissue repair
+
+**Target Acetabular Positioning**:
+- Inclination: 40-45° (current measurement 42.3°)
+- Anteversion: 15-20° (current measurement 18.1°)
+- Position provides optimal stability and range of motion
+
+**Expected Range of Motion**:
+- Flexion: 110-120°
+- Extension: 20-30°
+- Abduction: 40-45°
+- Internal rotation: 30-40°
+
+## Clinical Considerations
+
+- **Patient Positioning**: Lateral decubitus with careful attention to pelvic alignment
+- **Soft Tissue Management**: BMI 31 requires meticulous tissue handling
+- **Post-op Protocol**: Weight-bearing as tolerated with posterior hip precautions
+- **Follow-up**: 6-week, 3-month, 1-year radiographic assessment
+
+## Platform Compatibility
+
+- **DICOM Export**: Ready for ABC MedTech robotic system integration
+- **STL Generation**: Available for 3D printed patient-specific guides
+- **JSON API**: Seamless integration with major surgical planning platforms
+\`\`\`
+
+### Switching to Live Endpoints
+
+To use real Azure AI services instead of mock data:
+
+1. **Update `.env` file**:
+\`\`\`env
+USE_MOCK_DATA=false
+MEDIMAGEPARSE3D_ENDPOINT=https://your-endpoint.inference.ml.azure.com/score
+MEDIMAGEPARSE3D_API_KEY=your-api-key
+AZURE_OPENAI_ENDPOINT=https://your-openai.cognitiveservices.azure.com
+AZURE_OPENAI_API_KEY=your-openai-key
+AZURE_OPENAI_DEPLOYMENT_GPT41=gpt-4.1
+\`\`\`
+
+2. **Restart backend**:
+\`\`\`bash
+cd backend
+poetry run uvicorn app.main:app --reload
+\`\`\`
+
+The application will automatically switch from `MockAzureAIService` to `RealAzureAIService` and use live AI endpoints.
 
 ---
 
